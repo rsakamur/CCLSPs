@@ -137,7 +137,6 @@ Because the `CoveredHML` files contain individual-level coverage, outputs genera
 
   Model 2 uses `L` instead of `L1` and `L2`. The shared data files use `SheetRead`; to run the models where `SheetRead` is not supported, replace the `SheetRead` statements with lists in this format.
 - **Model 5** includes one constraint that is not part of the formulation in the paper: a site has a daily schedule (`uw`) only if it is selected (`piw`). It does not change the optimal objective value, but it ensures that the output schedule includes only selected sites.
-- **Model 6:** the upper index of the start-time constraint (Constraint 17) was changed from `0..T-R` to `0..T-R+1` after the reported runs, for consistency with the other models and the paper. [Confirm after rerun: The change does not affect the results; rerunning the model gives the same objective value.]
 
 ## License
 
@@ -149,5 +148,5 @@ If you use these models, please cite the paper listed at the top of this file.
 
 ## Contact
 
-- Daoqin Tong (corresponding author): 
-- Ryu Sakamura (code): 
+- Daoqin Tong (corresponding author): Daoqin.Tong@asu.edu
+- Ryu Sakamura (code): rsakamur@asu.edu
