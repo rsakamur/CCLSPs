@@ -1,0 +1,19 @@
+/*********************************************
+ * Data for CCLSP-FlexOH (Model 4, Scenario B)
+ * OPL / IBM ILOG CPLEX Optimization Studio 12.8
+ *********************************************/
+N = 250; // Number of candidate sites
+M = 3773; // Number of demand points (individuals experiencing homelessness)
+D = 7; // Number of days in the planning period
+T = 23; // Last hour index of a day (hours 0..23)
+R = 8; // Daily operating duration (hours)
+U = 6; // Maximum number of operating days per site in the week
+maxdist_w = 0.75; // Coverage distance threshold (miles)
+P = 95; // Number of sites to be selected (85, 95, or 105 in the case study)
+
+SheetConnection data("ScenarioBdat_HMLto250CC_Shared.xlsx");
+q from SheetRead(data,"'911Calls_0-23'!B2:B25");
+// The 'Distance' and 'Distance2' sheets are not included in the shared data because they could be
+// used to infer confidential individual locations. See README for the required format.
+L1 from SheetRead(data,"'Distance'!A2:C471751");
+L2 from SheetRead(data,"'Distance2'!A2:C471501");
